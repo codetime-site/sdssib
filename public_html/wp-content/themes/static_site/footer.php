@@ -52,6 +52,14 @@ $logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
                 <?php endif; ?>
             </div>
 
+
+            <?php
+            $variable = get_field('sub_title', 'options');
+            $variables = get_field('email_icon', 'options');
+            print_r($variables);
+            ?>
+            
+            
             <div class="footer__column">
                 <h4 class="footer__title">Услуги</h4>
 

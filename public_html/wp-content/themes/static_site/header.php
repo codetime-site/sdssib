@@ -57,7 +57,10 @@
                 <?php endif; ?>
 
                 <div class="header__actions">
-                    <a href="tel:+7(913) 788-88-86" class="header__phone">+7(913) 788-88-86</a>
+                    <?php $opts = get_options_once();
+                    $opt = $opts['contacts'];
+                    ?>
+                    <a href="tel:<?= $opt['phone_info']; ?>" class="header__phone"><?= $opt['phone_info']; ?></a>
                     <button class="btn btn-primary btn-sm" data-modal="callback">Заказать звонок</button>
                 </div>
 

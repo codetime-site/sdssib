@@ -8,7 +8,6 @@ $var = codetime_get_variables(['title', 'sub_title']); ?>
 
     <div class="container">
         <div class="hero__content">
-
             <?php if ($var['title']): ?>
                 <h1 class="hero__title"><?= wp_kses_post($var['title']); ?> </h1>
             <?php endif; ?>
