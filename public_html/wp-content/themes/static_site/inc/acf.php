@@ -1,20 +1,4 @@
-<?php function codetime_get_variables($fields)
-{
-    $variables = [];
-    foreach ($fields as $key) {
-        $variables[$key] = get_sub_field($key);
-    }
-    return $variables;
-}
-
-
-function codetime_esc_attr($field_name)
-{
-    return esc_attr($field_name ?: "Значение не добавлено");
-}
-
-
-
+<?php
 
 function get_options_once($opt = 'options')
 {
@@ -29,10 +13,7 @@ function get_options_once($opt = 'options')
             $cached_opt = array();
         }
     }
-    // if($params == !null){ 
-        // return $cached_opt[$opt][$params];
-    // }else{
-        return $cached_opt[$opt];
-    // }
+
+    return $cached_opt[$opt];
 }
 

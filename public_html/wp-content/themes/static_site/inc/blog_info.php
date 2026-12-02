@@ -21,3 +21,9 @@ function get_site_info()
     // При повторных вызовах сразу отдаем готовый массив
     return $ct_bloginfo;
 }
+
+function get_site_info_args($args)
+{
+    $info = get_site_info();
+    return $info[$args];
+}

@@ -2,12 +2,14 @@
 function codetime_func()
 {
     locate_template(array('inc/acf.php'), true, true); // acf functions get_sub_filed()
-    locate_template(array('inc/register_menu.php'), true, true); //register munu self
+    locate_template(array('inc/menu_register.php'), true, true); //register munu self
+    locate_template(array('inc/menu_get_list.php'), true, true); //get menu list self
     locate_template(array('inc/acf_setting_page.php'), true, true); //for opinons notifications
     locate_template(array('inc/header_menu.php'), true, true); //for header menu class add
     locate_template(array('inc/blog_info.php'), true, true); //for header menu class add
     locate_template(array('inc/format_num.php'), true, true); //for phone number formatting
     locate_template(array('inc/wp_get_field.php'), true, true); //for getting logo url values
+    locate_template(array('inc/my_custom_func.php'), true, true); //for get custom fields values
 }
 add_action('after_setup_theme', 'codetime_func');
 

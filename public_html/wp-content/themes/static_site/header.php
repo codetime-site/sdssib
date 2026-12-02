@@ -32,21 +32,8 @@
             <div class="header__inner">
                 <?php get_template_part('part/brand', null, "header_logo"); ?>
 
-                <?php $menu_items = get_cached_menu_items('main'); ?>
-                <?php if ($menu_items): ?>
-                    <nav class="header__nav">
-                        <ul class="nav-menu">
-                            <?php foreach ($menu_items as $item): ?>
-                                <li class="nav-menu__item">
-                                    <a href="<?php echo esc_url($item->url); ?>" class="nav-menu__link">
-                                        <?php echo esc_html($item->title); ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </nav>
-                <?php endif; ?>
-
+                <?php get_template_part('part/menu', null, 'header_menu'); ?>
+                
                 <div class="header__actions">
                     <?php $opts = get_options_once();
                     $opt = $opts['contacts'];
