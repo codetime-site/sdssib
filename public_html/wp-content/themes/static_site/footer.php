@@ -1,5 +1,10 @@
-<?php $info = get_site_info();
+<?php
+
+$opts = get_options_once();
+$opt = $opts['contacts'];
+$blog_info = get_site_info();
 $logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
+
 ?>
 <footer class="footer">
     <div class="container">
@@ -11,7 +16,7 @@ $logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
                     </a>
                 </div>
                 <p class="footer__description">
-                    <?= $info["description"]; ?>
+                    <?= $blog_info["description"]; ?>
                 </p>
                 <div class="footer__social">
                     <a href="#" class="footer__social-link" aria-label="WhatsApp">
@@ -58,8 +63,8 @@ $logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
             $variables = get_field('email_icon', 'options');
             print_r($variables);
             ?>
-            
-            
+
+
             <div class="footer__column">
                 <h4 class="footer__title">Услуги</h4>
 
@@ -83,16 +88,19 @@ $logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
                 <ul class="footer__contacts">
                     <li>
                         <strong>Телефон:</strong><br>
-                        <a href="tel:+73833334455">+7 (383) 333-44-55</a>
+                        <a href="tel:<?= formatPhone($opt['phone_info']) ?>">
+                            <?= formatPhone($opt['phone_info']) ?>
+                        </a>
                     </li>
                     <li>
                         <strong>Email:</strong><br>
-                        <a href="mailto:info@cnc-nsk.ru">info@cnc-nsk.ru</a>
+                        <a href="mailto:<?php echo esc_attr($opt['email_info']); ?>">
+                            <?php echo esc_html($opt['email_info']); ?>
+                        </a>
                     </li>
                     <li>
                         <strong>Адрес:</strong><br>
-                        г. Новосибирск,<br>
-                        ул. Промышленная, 15
+                        <>
                     </li>
                 </ul>
             </div>

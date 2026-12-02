@@ -60,7 +60,7 @@
                     <?php $opts = get_options_once();
                     $opt = $opts['contacts'];
                     ?>
-                    <a href="tel:<?= $opt['phone_info']; ?>" class="header__phone"><?= $opt['phone_info']; ?></a>
+                    <a href="tel:<?= formatPhone($opt['phone_info']); ?>" class="header__phone"><?= formatPhone($opt['phone_info']) ; ?></a>
                     <button class="btn btn-primary btn-sm" data-modal="callback">Заказать звонок</button>
                 </div>
 

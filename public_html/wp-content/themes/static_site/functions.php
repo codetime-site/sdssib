@@ -6,6 +6,7 @@ function codetime_func()
     locate_template(array('inc/acf_setting_page.php'), true, true); //for opinons notifications
     locate_template(array('inc/header_menu.php'), true, true); //for header menu class add
     locate_template(array('inc/blog_info.php'), true, true); //for header menu class add
+    locate_template(array('inc/format_num.php'), true, true); //for phone number formatting
 }
 add_action('after_setup_theme', 'codetime_func');
 
