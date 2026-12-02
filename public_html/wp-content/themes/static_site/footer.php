@@ -3,18 +3,15 @@
 $opts = get_options_once();
 $opt = $opts['contacts'];
 $blog_info = get_site_info();
-$logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
 
 ?>
 <footer class="footer">
     <div class="container">
         <div class="footer__content">
             <div class="footer__column">
-                <div class="footer__logo">
-                    <a href="#" class="logo">
-                        <img src="<?= $logo_url; ?>" alt="">
-                    </a>
-                </div>
+                <?php get_template_part('part/brand', null, "footer_logo"); ?>
+                
+                <?php get_template_part('part/brand', null, "footer__description"); ?>
                 <p class="footer__description">
                     <?= $blog_info["description"]; ?>
                 </p>

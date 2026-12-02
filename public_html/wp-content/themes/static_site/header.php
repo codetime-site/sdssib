@@ -27,19 +27,10 @@
 </head>
 
 <body>
-    <?php
-    $logo_url = wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full');
-    ?>
-
-
     <header class="header" id="header">
         <div class="container">
             <div class="header__inner">
-                <div class="header__logo">
-                    <a href="#" class="logo">
-                        <img src="<?= $logo_url; ?>" alt="logo">
-                    </a>
-                </div>
+                <?php get_template_part('part/brand', null, "header_logo"); ?>
 
                 <?php $menu_items = get_cached_menu_items('main'); ?>
                 <?php if ($menu_items): ?>
@@ -60,7 +51,8 @@
                     <?php $opts = get_options_once();
                     $opt = $opts['contacts'];
                     ?>
-                    <a href="tel:<?= formatPhone($opt['phone_info']); ?>" class="header__phone"><?= formatPhone($opt['phone_info']) ; ?></a>
+                    <a href="tel:<?= formatPhone($opt['phone_info']); ?>"
+                        class="header__phone"><?= formatPhone($opt['phone_info']); ?></a>
                     <button class="btn btn-primary btn-sm" data-modal="callback">Заказать звонок</button>
                 </div>
 

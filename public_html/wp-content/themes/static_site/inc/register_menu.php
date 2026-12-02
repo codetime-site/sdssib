@@ -1,4 +1,6 @@
 <?php
+
+
 function codetime_reg_menu(){
 	register_nav_menu('main', 'Главный меню');
 	register_nav_menu('footer', 'Подвал меню');
@@ -8,7 +10,8 @@ function codetime_reg_menu(){
 add_action('init', 'codetime_reg_menu');
 
 
-
+// пролучаем элементы меню с помощью функции get_cached_menu_items один раз и кэшируем их в 
+// статической переменной для повторного использования
 function get_cached_menu_items( $location = 'main' ) {
     // static запоминает результат для каждой области меню
     static $cached_menus = array();

@@ -7,6 +7,7 @@ function codetime_func()
     locate_template(array('inc/header_menu.php'), true, true); //for header menu class add
     locate_template(array('inc/blog_info.php'), true, true); //for header menu class add
     locate_template(array('inc/format_num.php'), true, true); //for phone number formatting
+    locate_template(array('inc/wp_get_field.php'), true, true); //for getting logo url values
 }
 add_action('after_setup_theme', 'codetime_func');
 
