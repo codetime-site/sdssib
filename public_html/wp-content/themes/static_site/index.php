@@ -1,9 +1,15 @@
-<?php  get_header();?>
-<?php
+<?php get_header(); ?>
 
-	the_title();
-    the_content();
 
-?>
-<h1>index</h1>
-<?php // get_footer();?>
+<main role="main" id="main">
+    <h1>
+        <?php the_title(); ?>
+        <?php the_content(); ?>
+
+    </h1>
+    <?php if (have_rows("flex_page")): ?>
+        <?php get_template_part("templates/flex/flex"); ?>
+    <?php endif; ?>
+</main>
+
+<?php get_footer(); ?>

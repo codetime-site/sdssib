@@ -1,23 +1,7 @@
 <?php get_header(); ?>
-
-<main>
-
-    <h1>Наш блог</h1>
-
-    <?php while (have_posts()): the_post(); ?>
-
-        <article>
-            <h2><?php the_title(); ?></h2>
-
-            <?php the_excerpt(); ?>
-
-            <a href="<?php the_permalink(); ?>">
-                Читать далее
-            </a>
-        </article>
-
-    <?php endwhile; ?>
-
+<main role="main" id="main">
+    <?php if (have_rows("flex_page")): ?>
+        <?php get_template_part("templates/flex/flex"); ?>
+    <?php endif; ?>
 </main>
-singular
 <?php get_footer(); ?>

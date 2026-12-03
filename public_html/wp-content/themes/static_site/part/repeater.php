@@ -1,5 +1,5 @@
-
-<?php while (have_rows($args)): the_row();
+<?php while (have_rows($args)):
+    the_row();
     $win_title = esc_html(get_sub_field("title") ?? "Заголовок не добавлен.");
     $win_sub_title = wp_kses_post(get_sub_field("sub_title") ?? "Под заголовок не добавлен.");
     $rep_icon = get_sub_field("icon");
@@ -7,7 +7,7 @@
     $win_btn = esc_html(get_sub_field("btn"));
     $icons = get_sub_field("icon_materials");
     $icons_title = get_sub_field("title_materials");
-    
+
 
     // $rep = codetime_get_variables(['icon', 'title', 'sub_title']);
     ?>
@@ -28,9 +28,11 @@
             <?php if ($win_img): ?>
                 <div class="equipment__card-image">
                     <img src="<?= $win_img; ?>" alt="<?= $win_title; ?>" loading="lazy">
-                    <div class="equipment__card-overlay">
-                        <span class="equipment__card-badge"><?= $win_title; ?></span>
-                    </div>
+                    <?php if ($win_btn): ?>
+                        <button class="equipment__card-overlay">
+                            <span class="equipment__card-badge"><?= $win_btn; ?></span>
+                        </button>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
 
@@ -61,7 +63,7 @@
 
                 <?php if ($win_sub_title): ?>
                     <div class="hero__feature-desc">
-                        <?= esc_html( $win_sub_title ); ?>
+                        <?= esc_html($win_sub_title); ?>
                     </div>
                 <?php endif; ?>
 

@@ -34,8 +34,6 @@ switch ($args) {
         </nav>
 
     <?php elseif ($args == 'footer_menu'): ?>
-        <div class="footer__column">
-            <h4 class="footer__title">Навигация</h4>
             <ul class="footer__menu">
                 <?php foreach ($menu_items as $item): ?>
                     <li>
@@ -45,7 +43,6 @@ switch ($args) {
                     </li>
                 <?php endforeach; ?>
             </ul>
-        </div>
     <?php endif; ?>
 
 <?php endif; ?>
