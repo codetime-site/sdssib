@@ -33,20 +33,23 @@ elseif ($args == 'footer_contacts'): ?>
         <h4 class="footer__title">Контакты</h4>
         <ul class="footer__contacts">
             <li>
-                <strong>Телефон:</strong><br>
+                <i class="<?= $opt['phone_icon'] ?>"></i>
                 <a href="tel:<?= formatPhone($opt['phone_info']) ?>">
                     <?= formatPhone($opt['phone_info']) ?>
                 </a>
             </li>
             <li>
-                <strong>Email:</strong><br>
+
+                <i class="<?= $opt['email_icon'] ?>"></i>
                 <a href="mailto:<?= esc_attr($opt['email_info']); ?>">
                     <?= esc_html($opt['email_info']); ?>
                 </a>
             </li>
             <li>
-                <strong>Адрес:</strong><br>
-                <?= wp_kses_post($opt['adress_info']); ?>
+                <i class="<?= $opt['adress_icon'] ?>"></i>
+                <span>
+                    <?= wp_kses_post($opt['adress_info']); ?>
+                </span>
             </li>
         </ul>
     </div>

@@ -1,5 +1,5 @@
 <?php
-if ($args == 'footer_logo' || $args == 'header_logo'): ?>
+if ($args == 'footer__logo' || $args == 'header__logo'): ?>
     <div class="<?= $args ?>">
         <a href="#" class="logo">
             <img src="<?= get_logo_url(); ?>" alt="logo">

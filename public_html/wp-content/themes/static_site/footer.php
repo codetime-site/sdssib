@@ -8,7 +8,7 @@ $blog_info = get_site_info();
     <div class="container">
         <div class="footer__content">
             <div class="footer__column">
-                <?php get_template_part('part/brand', null, "footer_logo"); ?>
+                <?php get_template_part('part/brand', null, "footer__logo"); ?>
                 <?php get_template_part('part/brand', null, "footer__description"); ?>
                 
                 <?php get_template_part('part/contacts', null, "footer_contacts_soc"); ?>

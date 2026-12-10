@@ -13,7 +13,7 @@ $var = codetime_get_variables(['title', 'sub_title']); ?>
             <?php endif; ?>
 
             <?php if ($var['sub_title']): ?>
-                <p class="hero__subtitle"> <?= esc_html($var['sub_title']); ?> </p>
+                <p class="hero__subtitle"> <?= wp_kses_post ($var['sub_title']); ?> </p>
             <?php endif; ?>
 
             <div class="hero__actions">

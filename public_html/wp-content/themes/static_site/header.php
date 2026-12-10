@@ -30,7 +30,7 @@
     <header class="header" id="header">
         <div class="container">
             <div class="header__inner">
-                <?php get_template_part('part/brand', null, "header_logo"); ?>
+                <?php get_template_part('part/brand', null, "header__logo"); ?>
 
                 <?php get_template_part('part/menu', null, 'header_menu'); ?>
                 

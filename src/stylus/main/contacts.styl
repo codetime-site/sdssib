@@ -8,37 +8,37 @@
   &__content
     display: grid
     grid-template-columns: 1fr 1fr
-    gap: $spacing-xxxl
+    gap: var(--size_spacing-xxxl)
     
     +media-down($breakpoint-lg)
       grid-template-columns: 1fr
-      gap: $spacing-xl
+      gap: var(--size_spacing-xl)
   
   &__info
     +media-down($breakpoint-lg)
       order: 2
   
   &__subtitle
-    font-size: $font-size-h3
+    font-size: var(--size_font-size-h3)
     font-weight: $font-weight-bold
     color: $color-heading
-    margin-bottom: $spacing-md
+    margin-bottom: var(--size_spacing-md)
   
   &__description
-    font-size: $font-size-base
+    font-size: var(--size_font-size-base)
     color: $color-text-light
     line-height: 1.8
-    margin-bottom: $spacing-xl
+    margin-bottom: var(--size_spacing-xl)
   
   &__items
     display: flex
     flex-direction: column
-    gap: $spacing-lg
+    gap: var(--size_spacing-lg)
   
   &__item
     display: flex
-    gap: $spacing-md
-    padding: $spacing-lg
+    gap: var(--size_spacing-md)
+    padding: var(--size_spacing-lg)
     background: $color-bg-gray
     border-radius: $border-radius-lg
     border-left: 4px solid $color-primary
@@ -67,13 +67,13 @@
     flex: 1
   
   &__item-title
-    font-size: $font-size-base
+    font-size: var(--size_font-size-base)
     font-weight: $font-weight-semibold
     color: $color-heading
-    margin-bottom: $spacing-xs
+    margin-bottom: var(--size_spacing-xs)
   
   &__item-link
-    font-size: $font-size-lg
+    font-size: var(--size_font-size-lg)
     font-weight: $font-weight-medium
     color: $color-primary
     text-decoration: none
@@ -84,13 +84,13 @@
       text-decoration: underline
   
   &__item-text
-    font-size: $font-size-base
+    font-size: var(--size_font-size-base)
     color: $color-text-light
     line-height: 1.6
   
   &__form-wrapper
     background: $color-bg-gray
-    padding: $spacing-xl
+    padding: var(--size_spacing-xl)
     border-radius: $border-radius-lg
     box-shadow: $shadow
     
@@ -98,28 +98,28 @@
       order: 1
   
   &__form-title
-    font-size: $font-size-h3
+    font-size: var(--size_font-size-h3)
     font-weight: $font-weight-bold
     color: $color-heading
-    margin-bottom: $spacing-xl
+    margin-bottom: var(--size_spacing-xl)
     text-align: center
   
   &__form
     .form-group
-      margin-bottom: $spacing-md
+      margin-bottom: var(--size_spacing-md)
     
     .form-label
       display: block
-      margin-bottom: $spacing-xs
+      margin-bottom: var(--size_spacing-xs)
       font-weight: $font-weight-medium
       color: $color-heading
-      font-size: $font-size-base
+      font-size: var(--size_font-size-base)
     
     .form-control
       width: 100%
       padding: $input-padding-y $input-padding-x
       font-size: $input-font-size
-      font-family: $font-family-base
+      font-family: var(--size_font-family-base)
       line-height: $line-height-base
       color: $color-text
       background-color: $color-bg
@@ -140,19 +140,19 @@
       resize: vertical
     
     input[type="file"].form-control
-      padding: $spacing-sm
+      padding: var(--size_spacing-sm)
       cursor: pointer
     
     .form-text
       display: block
-      margin-top: $spacing-xs
-      font-size: $font-size-sm
+      margin-top: var(--size_spacing-xs)
+      font-size: var(--size_font-size-sm)
       color: $color-text-muted
     
     .form-checkbox
       display: flex
       align-items: flex-start
-      gap: $spacing-sm
+      gap: var(--size_spacing-sm)
       cursor: pointer
       
       input[type="checkbox"]
@@ -160,7 +160,7 @@
         cursor: pointer
       
       span
-        font-size: $font-size-sm
+        font-size: var(--size_font-size-sm)
         color: $color-text-light
         line-height: 1.5
         
@@ -173,13 +173,13 @@
     
     .btn
       width: 100%
-      margin-top: $spacing-md
+      margin-top: var(--size_spacing-md)
   
   &__form-message
-    margin-top: $spacing-md
-    padding: $spacing-md
+    margin-top: var(--size_spacing-md)
+    padding: var(--size_spacing-md)
     border-radius: $border-radius
-    font-size: $font-size-base
+    font-size: var(--size_font-size-base)
     text-align: center
     display: none
     

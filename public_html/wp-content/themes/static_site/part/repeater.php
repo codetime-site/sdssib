@@ -47,23 +47,23 @@
     <?php elseif ($args === 'Features'): ?>
         <div class="hero__feature">
 
-            <?php if ($rep_icon): ?>
+            <?php /* if ($rep_icon): ?>
                 <div class="hero__feature-icon">
                     <i> <?= $rep_icon; ?> </i>
                 </div>
-            <?php endif; ?>
+            <?php endif; */ ?>
 
             <div class="hero__feature-text">
 
                 <?php if ($win_title): ?>
                     <div class="hero__feature-title">
-                        <?= esc_html($win_title) ?>
+                        <?= wp_kses_post ($win_title) ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($win_sub_title): ?>
                     <div class="hero__feature-desc">
-                        <?= esc_html($win_sub_title); ?>
+                        <?= wp_kses_post ($win_sub_title); ?>
                     </div>
                 <?php endif; ?>
 

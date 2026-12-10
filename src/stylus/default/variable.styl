@@ -1,36 +1,122 @@
 colors = {
-    prim: #dc0000,
-    second: #fff,
-    second_2: #e0e0e0,
-    second_3: #f4e8c1
-    dark_yel:#ff9600,
-    yel3:#ffe699,
-    blck:#0c0b0b,
-    blck_2:#1a1a1a,
-    blck_3:#252525,
-    whatsapp: #25D366,
-    telegram: #229ED9,
-    phone: #25d266
+    color-primary: #3a6ea5,
+    color-secondary: #2c5282,
+    color-accent: #5a8fc4,
+    color-dark: #0a0a0a,
+    color-black: #000000,
+    color-light: #ffffff,
+    color-gray: #333333,
+    color-gray-light: #666666,
+    color-gray-lighter: #999999,
+    color-text: #333333,
+    color-text-light: #666666,
+    color-text-muted: #999999,
+    color-heading: #0a0a0a,
+    color-bg: #ffffff,
+    color-bg-dark: #0a0a0a,
+    color-bg-gray: #f5f5f5,
+    color-success: #28a745,
+    color-warning: #ffc107,
+    color-danger: #3a6ea5,
+    color-info: #17a2b8,
+    color-border: #e0e0e0,
+    color-border-light: #f0f0f0,
+    color-border-dark: #333333
+};
+sizes_new = {
+    font-size-base: 16px,
+    font-size-sm: 14px,
+    font-size-lg: 18px,
+    font-size-xl: 20px,
+    font-size-h1: 3rem,
+    font-size-h2: 2.5rem,
+    font-size-h3: 2rem,
+    font-size-h4: 1.5rem,
+    font-size-h5: 1.25rem,
+    font-size-h6: 1rem,
+    line-height-base: 1.6,
+    line-height-heading: 1.2,
+    spacing-xs: 0.5rem,
+    spacing-sm: 1rem,
+    spacing-ssm: 1.2rem,
+    spacing-md: 1.5rem,
+    spacing-lg: 2rem,
+    spacing-xl: 3rem,
+    spacing-xxl: 4rem,
+    spacing-xxxl: 6rem,
+    container-max-width: 1200px,
+    container-padding: 20px,
+    grid-columns: 12,
+    grid-gutter: 30px,
+    breakpoint-xs: 320px,
+    breakpoint-sm: 576px,
+    breakpoint-md: 768px,
+    breakpoint-lg: 992px,
+    breakpoint-xl: 1200px,
+    breakpoint-xxl: 1400px,
+    border-radius-sm: 4px,
+    border-radius: 8px,
+    border-radius-lg: 12px,
+    border-radius-xl: 16px,
+    btn-padding-y: 0.75rem,
+    btn-padding-x: 2rem
+    menu-padding: 6px
+};
+
+// abaout repeat block
+:root {
+    --about_win: 258px;
 }
 
-// зазмеры для адаптация 
-// шрифт определяет специальный код внизу 
++below(1200px) {
+    :root {
+        --about_win: 238px;
+    }
+}
+
++below(900px) {
+    :root {
+        --about_win: 226px;
+    }
+}
+
++below(800px) {
+    :root {
+        --about_win: 231px;
+    }
+}
+
+sizes(val) {
+    if (val) {
+        return var(unquote('--' + val));
+    }
+}
+
+// зазмеры для адаптация
+// шрифт определяет специальный код внизу
 fonts = {
-    header: 'Oswald'
-    prim: 'Montserrat' sans-serif
-    icon: "fontello" sans-serif
-}
+    header: 'Oswald',
+    prim: 'Montserrat' sans-serif,
+    icon: 'fontello' sans-serif
+};
 
-// определяем переменный  
-:root
-    // определяем цвета  
-    for name, color in colors 
-        --main_{name}:color
-        --main_hex_{name}: unquote(join(", ", red(color) green(color) blue(color)))
-    
+// определяем переменный
+:root {
+    // определяем цвета
+    for name, color in colors {
+        --main_{name}: color;
+        --main_hex_{name}: unquote(join(', ', red(color) green(color) blue(color)));
+    }
+
     // определяем шрифт
-    for name, font in fonts 
-        --font_{name}:font
+    for name, font in fonts {
+        --font_{name}: font;
+    }
 
-    --speed:05s
-    --degree_sec:135deg
+    for name, size in sizes_new {
+        --size_{name}: size;
+    }
+
+    --speed: 5s;
+    --degree_sec: 135deg;
+}

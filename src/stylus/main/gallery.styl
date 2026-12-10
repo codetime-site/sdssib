@@ -3,7 +3,7 @@
 // ============================================
 
 .gallery
-  background: $color-bg-gray
+  background: var(--main_color-bg-gray)
   
   &__grid
     display: grid
@@ -57,7 +57,7 @@
   
   &__item-content
     text-align: center
-    color: $color-light
+    color: var(--main_color-light)
     transform: translateY(20px)
     transition: transform 0.4s ease
     
@@ -65,13 +65,13 @@
       transform: translateY(0)
   
   &__item-title
-    font-size: $font-size-h4
-    font-weight: $font-weight-bold
-    color: $color-light
+    font-size: var(--size_font-size-h4)
+    font-weight: var(--size_font-weight-bold)
+    color: var(--main_color-light)
     margin-bottom: $spacing-sm
   
   &__item-desc
-    font-size: $font-size-base
+    font-size: var(--size_font-size-base)
     color: rgba(255, 255, 255, 0.9)
     margin-bottom: $spacing-md
   
@@ -79,13 +79,13 @@
     display: flex
     flex-direction: column
     gap: $spacing-xs
-    font-size: $font-size-sm
+    font-size: var(--size_font-size-sm)
     color: rgba(255, 255, 255, 0.8)
     
     span
       &::before
         content: "• "
-        color: $color-light
+        color: var(--main_color-light)
   
   &__slider-controls
     display: flex
@@ -101,16 +101,16 @@
     display: flex
     align-items: center
     justify-content: center
-    background: $color-light
-    border: 2px solid $color-border
+    background: var(--main_color-light)
+    border: 2px solid var(--main_color-border)
     border-radius: 50%
-    color: $color-dark
+    color: var(--main_color-dark)
     transition: $transition-base
     
     &:hover
-      background: $color-primary
-      border-color: $color-primary
-      color: $color-light
+      background: var(--main_color-primary)
+      border-color: var(--main_color-primary)
+      color: var(--main_color-light)
       transform: scale(1.1)
     
     &:disabled
@@ -118,9 +118,9 @@
       cursor: not-allowed
       
       &:hover
-        background: $color-light
-        border-color: $color-border
-        color: $color-dark
+        background: var(--main_color-light)
+        border-color: var(--main_color-border)
+        color: var(--main_color-dark)
         transform: scale(1)
     
     svg
@@ -135,30 +135,30 @@
       width: 12px
       height: 12px
       border-radius: 50%
-      background: $color-border
+      background: var(--main_color-border)
       cursor: pointer
       transition: $transition-fast
       
       &:hover
-        background: $color-gray
+        background: var(--main_color-gray)
       
       &.active
-        background: $color-primary
+        background: var(--main_color-primary)
         width: 32px
         border-radius: 6px
   
   &__cta
     text-align: center
     padding: $spacing-xl
-    background: $color-light
+    background: var(--main_color-light)
     border-radius: $border-radius-lg
     box-shadow: $shadow
   
   &__cta-text
-    font-size: $font-size-lg
-    color: $color-text
+    font-size: var(--size_font-size-lg)
+    color: var(--main_color-text)
     margin-bottom: $spacing-md
-    font-weight: $font-weight-medium
+    font-weight: var(--size_font-weight-medium)
 
 // Animation on scroll
 .gallery__item

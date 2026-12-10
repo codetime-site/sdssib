@@ -1,10 +1,10 @@
 .about
-    background $color-bg
+    background var(--main_color-bg)
 
 .about__content
     display grid
     grid-template-columns 1fr 1fr
-    gap $spacing-xxxl
+    gap var(--size_spacing-xxxl)
     align-items center
 
 .about__content:nth-child(odd)
@@ -13,11 +13,11 @@
 +media-down($breakpoint-lg)
     .about__content
         grid-template-columns 1fr
-        gap $spacing-xl
+        gap var(--size_spacing-xl)
 
 .about__image
     position relative
-    border-radius $border-radius-lg
+    border-radius var(--size_border-radius-lg)
     overflow hidden
     box-shadow $shadow-lg
 
@@ -32,20 +32,20 @@
 
 .about__badge
     position absolute
-    bottom $spacing-lg
-    right $spacing-lg
-    background $color-primary
-    color $color-light
-    padding $spacing-md $spacing-lg
-    border-radius $border-radius
+    bottom var(--size_spacing-lg)
+    right var(--size_spacing-lg)
+    background var(--main_color-primary)
+    color var(--main_color-light)
+    padding var(--size_spacing-md) var(--size_spacing-lg)
+    border-radius var(--size_border-radius)
     text-align center
     box-shadow $shadow-lg
 
 +media-down($breakpoint-sm)
     .about__badge
-        bottom $spacing-md
-        right $spacing-md
-        padding $spacing-sm $spacing-md
+        bottom var(--size_spacing-md)
+        right var(--size_spacing-md)
+        padding var(--size_spacing-sm)  var(--size_spacing-md)
 
 .about__badge-number
     display block
@@ -59,8 +59,8 @@
 
 .about__badge-text
     display block
-    font-size $font-size-sm
-    margin-top $spacing-xs
+    font-size var(--size_font-size-sm)      
+    margin-top var(--size_spacing-xs)
     opacity 0.9
 
 .about__text
@@ -73,39 +73,39 @@
     direction: ltr;
 
 .about__subtitle
-    font-size $font-size-h3
+    font-size var(--size_font-size-h3)
     font-weight $font-weight-bold
-    color $color-heading
-    margin-bottom $spacing-lg
+    color var(--main_color-heading)
+    margin-bottom var(--size_spacing-lg)
 
 +media-down($breakpoint-md)
     .about__subtitle
-        font-size $font-size-h4
+        font-size var(--size_font-size-h4)
 
 .about__description
-    font-size $font-size-base
-    color $color-text-light
+    font-size var(--size_font-size-base)
+    color var(--main_color-text-light)
     line-height 1.8
-    margin-bottom $spacing-md
+    margin-bottom var(--size_spacing-md)
 
 .about__features
     display grid
     grid-template-columns: repeat(auto-fit, minmax(sizes(about_win), 1fr));
-    gap $spacing-lg
-    margin $spacing-xl 0
+    gap var(--size_spacing-lg)
+    margin var(--size_spacing-xl 0)
 
 +media-down($breakpoint-md)
     .about__features
         // grid-template-columns 1fr
-        gap $spacing-md
+        gap var(--size_spacing-md)
 
 .about__feature
     display flex
-    gap $spacing-md
-    padding $spacing-md
-    background $color-bg-gray
-    border-radius $border-radius
-    border-left 3px solid $color-primary
+    gap var(--size_spacing-md)
+    padding var(--size_spacing-md)
+    background var(--main_color-bg-gray)
+    border-radius var(--size_border-radius)
+    border-left 3px solid var(--main_color-primary)
     transition $transition-base
 
 .about__feature:hover
@@ -119,9 +119,9 @@
     display flex
     align-items center
     justify-content center
-    background $color-light
-    border-radius $border-radius
-    color $color-primary
+    background var(--main_color-light)
+    border-radius var(--size_border-radius)
+    color var(--main_color-primary)
 
 .about__feature-icon svg
     width 32px
@@ -131,20 +131,20 @@
     flex 1
 
 .about__feature-title
-    font-size $font-size-base
+    font-size var(--size_font-size-base)
     font-weight $font-weight-semibold
-    color $color-heading
-    margin-bottom $spacing-xs
+    color var(--main_color-heading)
+    margin-bottom var(--size_spacing-xs)
 
 .about__feature-desc
-    font-size $font-size-sm
-    color $color-text-light
+    font-size var(--size_font-size-sm)
+    color var(--main_color-text-light)
     line-height 1.5
 
 .about__actions
     display flex
-    gap $spacing-md
-    margin-top $spacing-xl
+    gap var(--size_spacing-md)
+    margin-top var(--size_spacing-xl)
 
 +media-down($breakpoint-sm)
     .about__actions
