@@ -1,6 +1,14 @@
+<?php
+$editor  = get_sub_field("flex_editor");
+?>
+
 <section class="industries-section">
     <div class="container">
-
+        <?php if ($editor): ?>
+            <div class="industries-editor">
+                <?php echo $editor; ?>
+            </div>  
+        <?php endif; ?>
         <div class="industries-top">
             <div class="industries-header">
                 <h2 class="industries-title">Отрасли и направления работы</h2>
