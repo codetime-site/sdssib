@@ -13,6 +13,8 @@
 
     <?php elseif (get_row_layout() === "our_machine"): ?>
         <?php get_template_part("templates/our_machine"); ?>
+
+    <?php elseif (get_row_layout() === "faq"): ?>
         <?php get_template_part("templates/FAQ"); ?>
 
     <?php elseif (get_row_layout() === "maps"): ?>
