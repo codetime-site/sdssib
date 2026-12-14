@@ -1,83 +1,40 @@
-<?php
-$editor  = get_sub_field("flex_editor");
+<?php $var = codetime_get_variables(['title', 'sub_title', 'img', 'way_img']);
+// $way = ( $var['way_img'] ?? '' ) === 'img_left'  ? 'ltr' :  'rtl';
+// $without_way = ($way === 'rtl') ? 'ltr' : '';
+
+$without_way = $var['way_img'] === "img_right" ? "img_left" : " ";
 ?>
 
-<section class="industries-section">
+<section class="industries-section <?= $var['way_img']; ?>">
     <div class="container">
-        <?php if ($editor): ?>
-            <div class="industries-editor">
-                <?php echo $editor; ?>
-            </div>  
-        <?php endif; ?>
         <div class="industries-top">
-            <div class="industries-header">
-                <h2 class="industries-title">Отрасли и направления работы</h2>
-                <p class="industries-subtitle">
-                    Мы адаптируем технологические процессы и производство под ваши индивидуальные технические требования
-                    и стандарты качества.
-                </p>
+            <div class="industries-header <?= esc_attr($without_way); ?>">
+                <?php if ($var['title']): ?>
+                    <h2 class="industries-title"><?= esc_html($var['title']); ?></h2>
+                <?php endif; ?>
+                <?php if ($var['sub_title']): ?>
+                    <p class="industries-subtitle"> <?= wp_kses_post($var['sub_title']); ?> </p>
+                <?php endif; ?>
             </div>
-            <div class="industries-image">
-                <img src="https://unsplash.com" alt="Производство и технологии">
-            </div>
+            <?php if ($var['sub_title']): ?>
+                <div class="industries-image">
+                    <img src="<?= esc_url($var['img']) ?>" alt="Производство и технологии">
+                </div>
+            <?php endif; ?>
         </div>
 
-        <div class="industries-grid">
-
-            <div class="industry-card">
-                <h3 class="card-title">Аэрокосмическая отрасль</h3>
-                <p class="card-text">
-                    Прототипы и серийные детали, изготовленные из алюминия, титана, углеродного волокна и стекловолокна.
-                    К ним относятся конструкционные элементы, а также корпуса и компоненты для силовой электроники и
-                    датчиков.
-                </p>
+        <?php if (have_rows('win_rep')): ?>
+            <div class="industries-grid <?= esc_attr($without_way); ?>">
+                <?php while (have_rows('win_rep')): the_row();
+                    $vars = codetime_get_variables(['title', 'sub_title']); ?>
+                    <?php if ($vars['title'] || $vars['sub_title']): ?>
+                        <div class="industry-card">
+                            <h3 class="card-title"><?= esc_html($vars['title']); ?></h3>
+                            <p class="card-text"><?= wp_kses_post($vars['sub_title'])?> </p>
+                        </div>
+                    <?php endif; ?>
+                <?php endwhile; ?>
             </div>
-
-            <div class="industry-card">
-                <h3 class="card-title">Медицинские технологии</h3>
-                <p class="card-text">
-                    Высокоточные механические компоненты для медицинских изделий: передние панели, детали корпуса,
-                    кронштейны, адаптеры и монтажные пластины. Мы также разрабатываем и производим сборочные,
-                    испытательные и транспортировочные приспособления.
-                </p>
-            </div>
-
-            <div class="industry-card">
-                <h3 class="card-title">Автомобили и автоспорт</h3>
-                <p class="card-text">
-                    Высокоточные детали для разработки автомобилей и автоспорта: гоночные рулевые колеса, крепления,
-                    адаптеры, проставки, рычаги управления, тяги и консоли. Мы производим прототипы и серийные детали по
-                    вашим спецификациям.
-                </p>
-            </div>
-
-            <div class="industry-card">
-                <h3 class="card-title">Точная механика и изготовление оснастки</h3>
-                <p class="card-text">
-                    Прецизионные компоненты и сложные приспособления: втулки, оси, направляющие и регулировочные
-                    элементы, а также держатели заготовок. Мы также проектируем и изготавливаем сборочные,
-                    позиционирующие и испытательные приспособления.
-                </p>
-            </div>
-
-            <div class="industry-card">
-                <h3 class="card-title">Конструирование контейнеров и аппаратуры</h3>
-                <p class="card-text">
-                    Изготовление деталей методом токарной и фрезерной обработки для контейнеров, оборудования и
-                    технических систем: фланцы, крышки, соединители, корпуса и крепежные элементы. Мы обрабатываем
-                    нержавеющую сталь и другие материалы.
-                </p>
-            </div>
-
-            <div class="industry-card">
-                <h3 class="card-title">Технология измерения и зажима</h3>
-                <p class="card-text">
-                    Компоненты и приспособления для точного контроля и надежного зажима: измерительные приборы, зажимные
-                    устройства, упоры, зажимные губки и монтажные пластины. Проектируем специальные зажимные
-                    приспособления.
-                </p>
-            </div>
-
-        </div>
+        <?php endif; ?>
     </div>
 </section>

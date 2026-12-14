@@ -20,7 +20,7 @@
     <?php elseif (get_row_layout() === "maps"): ?>
         <?php get_template_part("templates/maps"); ?>
 
-    <?php elseif (get_row_layout() === "editor"): ?>
+    <?php elseif (get_row_layout() === "possible"): ?>
         <?php get_template_part("templates/possible"); ?>
 
     <?php elseif (get_row_layout() === "galary"): ?>
@@ -31,7 +31,6 @@
 
     <?php elseif (get_row_layout() === "materials"): ?>
         <?php get_template_part("templates/materials"); ?>
-
 
     <?php elseif (get_row_layout() === "our_products"): ?>
         <?php get_template_part("templates/our_products"); ?>

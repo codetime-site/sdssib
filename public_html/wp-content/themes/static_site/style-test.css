@@ -526,7 +526,7 @@ img {
   color: #0a0a0a;
 }
 .section-title::after {
-  content: "";
+  content: '';
   display: block;
   width: 60px;
   height: 3px;
@@ -779,6 +779,12 @@ textarea.form-control {
   -o-animation: slideInRight 0.6s ease-out 0s forwards;
   -ms-animation: slideInRight 0.6s ease-out 0s forwards;
   animation: slideInRight 0.6s ease-out 0s forwards;
+}
+.img_left {
+  direction: ltr;
+}
+.img_right {
+  direction: rtl;
 }
 :root {
   --about_win: 258px;
@@ -3442,6 +3448,15 @@ ul.splide__pagination.splide__pagination--ltr {
   color: #475569;
   margin: 0;
   max-width: 540px;
+}
+ul.industries__list {
+  margin-left: 40px;
+  list-style-type: disc;
+}
+ul.industries__list li {
+  font-weight: 600;
+  font-style: italic;
+  font-size: 1.2em;
 }
 .industries-image {
   -webkit-box-flex: 1;
