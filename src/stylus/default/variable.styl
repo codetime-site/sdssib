@@ -120,3 +120,11 @@ fonts = {
     --speed: 5s;
     --degree_sec: 135deg;
 }
+
+
+clr(val){
+    return s('var(--main_color-%s)', val)
+}
+size(val){
+    return s('var(--size_%s)', val)
+}

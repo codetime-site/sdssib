@@ -9,6 +9,7 @@
     $icons_title = get_sub_field("title_materials");
 
 
+
     // $rep = codetime_get_variables(['icon', 'title', 'sub_title']);
     ?>
     <?php if ($args === "win_btns"): ?>
@@ -48,27 +49,46 @@
         <div class="hero__feature">
 
             <?php /* if ($rep_icon): ?>
-                <div class="hero__feature-icon">
-                    <i> <?= $rep_icon; ?> </i>
-                </div>
-            <?php endif; */ ?>
+                                                                   <div class="hero__feature-icon">
+                                                                       <i> <?= $rep_icon; ?> </i>
+                                                                   </div>
+                                                               <?php endif; */ ?>
 
             <div class="hero__feature-text">
 
                 <?php if ($win_title): ?>
                     <div class="hero__feature-title">
-                        <?= wp_kses_post ($win_title) ?>
+                        <?= wp_kses_post($win_title) ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($win_sub_title): ?>
                     <div class="hero__feature-desc">
-                        <?= wp_kses_post ($win_sub_title); ?>
+                        <?= wp_kses_post($win_sub_title); ?>
                     </div>
                 <?php endif; ?>
 
             </div>
         </div>
-    <?php endif; ?>
 
+    <?php elseif ($args === 'info_company'): ?>
+        <div class="company_card__item">
+            <?php if ($win_title): ?>
+                <span class="company_card__label"><?= esc_html($win_title) ?></span>
+            <?php endif; ?>
+            <?php if ($win_sub_title): ?>
+                <span class="company_card__value"><?= esc_html($win_sub_title) ?></span>
+            <?php endif; ?>
+        </div>
+
+    <?php elseif ($args === 'way_company'): ?>
+
+        <?php if ($win_title): ?>
+            <span class="company_card__label"> <?= esc_html($win_title) ?> </span>
+        <?php endif; ?>
+        <?php if ($win_sub_title): ?>
+            <p class="company_card__text"> <?= esc_html($win_sub_title) ?> </p>
+        <?php endif; ?>
+
+    <?php endif; ?>
 <?php endwhile; ?>

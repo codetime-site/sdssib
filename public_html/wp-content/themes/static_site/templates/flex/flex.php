@@ -1,5 +1,4 @@
-<?php while (have_rows("flex_page")):
-    the_row(); ?>
+<?php while (have_rows("flex_page")): the_row(); ?>
 
     <?php if (get_row_layout() == "hero"): ?>
         <?php get_template_part("templates/hero"); ?>
@@ -13,6 +12,9 @@
 
     <?php elseif (get_row_layout() === "our_machine"): ?>
         <?php get_template_part("templates/our_machine"); ?>
+
+    <?php elseif (get_row_layout() === "сart_company"): ?>
+        <?php get_template_part("templates/cart_company"); ?>
 
     <?php elseif (get_row_layout() === "faq"): ?>
         <?php get_template_part("templates/FAQ"); ?>

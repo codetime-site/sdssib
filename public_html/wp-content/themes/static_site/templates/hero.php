@@ -36,6 +36,8 @@ $var = codetime_get_variables(['title', 'sub_title']); ?>
             </div>
         </div>
 
+
+        <?/*?>
         <div class="hero__scroll">
             <a href="#about" class="hero__scroll-link">
                 <span>Прокрутите вниз</span>
@@ -44,5 +46,10 @@ $var = codetime_get_variables(['title', 'sub_title']); ?>
                 </svg>
             </a>
         </div>
+        <?*/?>
     </div>
 </section>
+
+
+
+

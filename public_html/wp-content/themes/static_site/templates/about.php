@@ -1,7 +1,4 @@
-<?php
-// get_template_part('inc/variables');
-$var = codetime_get_variables(['title', 'sub_title', 'sub_subs', 'img', 'img_title']);
-?>
+<?php $var = codetime_get_variables(['title', 'sub_title', 'sub_subs', 'img', 'img_title']); ?>
 
 <section class="about section" id="about">
     <div class="container">
@@ -46,8 +43,7 @@ $var = codetime_get_variables(['title', 'sub_title', 'sub_subs', 'img', 'img_tit
 
                 <div class="about__actions">
                     <?php if (have_rows("btns")): ?>
-                        <?php while (have_rows("btns")):
-                            the_row();
+                        <?php while (have_rows("btns")): the_row();
                             $btn_vars = codetime_get_variables(['btn_title', 'btn_link', 'clrs']);
                             $btn_vars['clrs'] = $btn_vars['clrs'] ? "outline" : "primary"; ?>
 
