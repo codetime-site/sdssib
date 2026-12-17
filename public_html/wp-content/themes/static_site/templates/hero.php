@@ -1,6 +1,8 @@
 <?php 
 // get_template_part('inc/variables');
-$var = codetime_get_variables(['title', 'sub_title']); ?>
+$var = codetime_get_variables( ['title', 'sub_title', "backgroud_clr" ] ); 
+$theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
+?>
 
 <section class="hero" id="hero">
     <div class="hero__overlay"></div>

@@ -1,12 +1,12 @@
-<?php $var = codetime_get_variables(['title', 'sub_title', 'img', 'way_img']);
+<?php $var = codetime_get_variables(['title', 'sub_title', 'img', 'way_img', 'backgroud_clr']);
 // $way = ( $var['way_img'] ?? '' ) === 'img_left'  ? 'ltr' :  'rtl';
 // $without_way = ($way === 'rtl') ? 'ltr' : '';
-
+$theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
 $without_way = $var['way_img'] === "img_right" ? "img_left" : " ";
 ?>
 
-<section class="industries-section <?= $var['way_img']; ?>">
-    <div class="container">
+<section class="industries-section <?= $var['way_img']. " " . $var['backgroud_clr'];?>">
+    <div class="container" theme_dark="<?= esc_attr($theme);?>">
         <div class="industries-top">
             <div class="industries-header <?= esc_attr($without_way); ?>">
                 <?php if ($var['title']): ?>

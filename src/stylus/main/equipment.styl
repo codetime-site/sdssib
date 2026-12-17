@@ -1,13 +1,13 @@
 .equipment {
-    color: #f0f0f0;
+    color: clr(light)
 }
 
 .equipment .section-title {
-    color: #f0f0f0;
+    color: clr(light)
 }
 
 .equipment .section-title::after {
-    background: #ff4500;
+    background: clr(secondary)
 }
 
 .equipment__grid {
@@ -29,7 +29,7 @@
 
 .equipment__card:hover {
     transform: translateY(-10px);
-    border-color: #ff4500;
+    border-color: clr(secondary)
     box-shadow: 0 10px 30px rgba(220, 0, 0, 0.3);
 }
 
@@ -68,8 +68,8 @@
 }
 
 .equipment__card-badge {
-    background: #ff4500;
-    color: #f0f0f0;
+    background: clr(secondary)
+    color: clr(light)
     padding: var(--size_spacing-sm) var(--size_spacing-lg);
     border-radius: 4px;
     font-size: 0.875rem;
@@ -83,9 +83,11 @@
 .equipment__card-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #f0f0f0;
+    color: clr(light)
     margin-bottom: 16px;
 }
+.equipment__card__sub_title
+    color: clr(light)
 
 .equipment__card-specs {
     /* reset-list() миксин удален, добавлены базовые стили сброса */
@@ -99,19 +101,19 @@
     padding-left: 16px;
     margin-bottom: 8px;
     font-size: 0.875rem;
-    color: #aaaaaa;
+    color: clr(gray-lighter);
 }
 
 .equipment__card-specs li::before {
     content: "▸";
     position: absolute;
     left: 0;
-    color: #ff4500;
+    color: clr(secondary)
 }
 
 .equipment__card-desc {
     font-size: 0.875rem;
-    color: #aaaaaa;
+    color: clr(gray-lighter);
     line-height: 1.6;
 }
 
@@ -127,7 +129,7 @@
 .equipment__materials-title {
     font-size: 1.75rem;
     font-weight: 700;
-    color: #f0f0f0;
+    color: clr(light)
     margin-bottom: 40px;
 }
 
@@ -162,7 +164,7 @@
 
 .equipment__material-name {
     font-size: 0.875rem;
-    color: #aaaaaa;
+    color: clr(gray-lighter);
     font-weight: 500;
 }
 
@@ -177,7 +179,7 @@
 .equipment__cta-title {
     font-size: 2.25rem;
     font-weight: 700;
-    color: #f0f0f0;
+    color: clr(light)
     margin-bottom: 16px;
 }
 
@@ -185,7 +187,7 @@
 
 .equipment__cta-text {
     font-size: 1.125rem;
-    color: #aaaaaa;
+    color: clr(gray-lighter);
     margin-bottom: 24px;
     max-width: 600px;
     margin-left: auto;

@@ -1,7 +1,8 @@
-<?php $var = codetime_get_variables(['title', 'sub_title', 'rec', 'rec_title', 'rec_sub_title', 'btn_title', 'btn_link']); ?>
-
-<section class="company_card section">
-    <div class="container">
+<?php $var = codetime_get_variables(['title', 'sub_title', 'rec', 'rec_title', 'rec_sub_title', 'btn_title', 'btn_link','backgroud_clr']); 
+$theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "bg";
+?>
+<section class="company_card section <?= esc_attr($var['backgroud_clr']);?>">
+    <div class="container" theme_dark="<?= esc_attr($theme);?>">
         <div class="company_card__header">
 
             <?php if ($var["rec"]): ?>
@@ -48,10 +49,33 @@
             <?php endif; ?>
 
             <?php if ($var["btn_title"]): ?>
-                <a href="<?= esc_url($var["btn_link"]); ?>" class="company_card__btn company_card__btn_theme_primary">
+                <a href="<?= esc_url($var["btn_link"]); ?>" target="_blank" rel="noopener noreferrer"
+                    class="company_card__btn company_card__btn_theme_primary">
                     <?= esc_html($var["btn_title"]); ?>
                 </a>
             <?php endif; ?>
         </div>
     </div>
 </section>
+
+
+
+
+
+<script>
+    const items = document.querySelectorAll(".accordion button");
+
+    function toggleAccordion() {
+        const itemToggle = this.getAttribute('aria-expanded');
+
+        for (i = 0; i < items.length; i++) {
+            items[i].setAttribute('aria-expanded', 'false');
+        }
+
+        if (itemToggle == 'false') {
+            this.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    items.forEach(item => item.addEventListener('click', toggleAccordion));
+</script>

@@ -1,5 +1,4 @@
-<?php while (have_rows($args)):
-    the_row();
+<?php while (have_rows($args)): the_row();
     $win_title = esc_html(get_sub_field("title") ?? "Заголовок не добавлен.");
     $win_sub_title = wp_kses_post(get_sub_field("sub_title") ?? "Под заголовок не добавлен.");
     $rep_icon = get_sub_field("icon");
@@ -7,11 +6,8 @@
     $win_btn = esc_html(get_sub_field("btn"));
     $icons = get_sub_field("icon_materials");
     $icons_title = get_sub_field("title_materials");
-
-
-
-    // $rep = codetime_get_variables(['icon', 'title', 'sub_title']);
     ?>
+
     <?php if ($args === "win_btns"): ?>
 
         <div class="equipment__material">
@@ -41,31 +37,21 @@
                 <?php if ($win_title): ?>
                     <h3 class="equipment__card-title"> <?= $win_title; ?></h3>
                 <?php endif; ?>
-                <?= $win_sub_title; ?>
+                <p class="equipment__card__sub_title"><?= $win_sub_title; ?></p>
+                
             </div>
         </div>
 
     <?php elseif ($args === 'Features'): ?>
         <div class="hero__feature">
-
-            <?php /* if ($rep_icon): ?>
-                                                                   <div class="hero__feature-icon">
-                                                                       <i> <?= $rep_icon; ?> </i>
-                                                                   </div>
-                                                               <?php endif; */ ?>
-
             <div class="hero__feature-text">
 
                 <?php if ($win_title): ?>
-                    <div class="hero__feature-title">
-                        <?= wp_kses_post($win_title) ?>
-                    </div>
+                    <div class="hero__feature-title"> <?= wp_kses_post($win_title) ?> </div>
                 <?php endif; ?>
 
                 <?php if ($win_sub_title): ?>
-                    <div class="hero__feature-desc">
-                        <?= wp_kses_post($win_sub_title); ?>
-                    </div>
+                    <div class="hero__feature-desc"> <?= wp_kses_post($win_sub_title); ?> </div>
                 <?php endif; ?>
 
             </div>

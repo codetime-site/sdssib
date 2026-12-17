@@ -76,7 +76,7 @@ p
     margin-bottom: $spacing-md;
 
 a 
-    color: $color-primary;
+    color: clr(primary);
     text-decoration: none;
     transition: $transition-fast;
 
@@ -113,7 +113,7 @@ img
         display: block;
         width: 60px;
         height: 3px;
-        background: $color-primary;
+        background: clr(primary);
         margin: $spacing-md auto 0;
     
 
@@ -137,35 +137,35 @@ img
     
 
 .btn-primary 
-    background: $color-primary;
-    color: $color-light;
-    border-color: $color-primary;
+    background: clr(primary);
+    color: clr(light);
+    border-color: clr(primary);
 
     &:hover 
         background: $color-secondary;
         border-color: $color-secondary;
-        color: $color-light;
+        color: clr(light);
     
 
 .btn-outline 
     background: transparent;
-    color: $color-primary;
-    border-color: $color-primary;
+    color: clr(primary);
+    border-color: clr(primary);
 
     &:hover 
-        background: $color-primary;
-        color: $color-light;
+        background: clr(primary);
+        color: clr(light);
     
 
 .btn-light 
-    background: $color-light;
+    background: clr(light);
     color: $color-dark;
-    border-color: $color-light;
+    border-color: clr(light);
 
     &:hover 
         background: transparent;
-        color: $color-light;
-        border-color: $color-light;
+        color: clr(light);
+        border-color: clr(light);
     
 
 .btn-lg 
@@ -204,11 +204,11 @@ img
 
     &:focus 
         border-color: $input-focus-border-color;
-        box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+        box-shadow: 0 0 0 3px rgba( $color-primary, 0.1);
     
 
     +placeholder() 
-        color: $color-text-muted;
+        color: clr(text-muted);
 
 textarea.form-control 
     min-height: 120px;
@@ -225,19 +225,13 @@ textarea.form-control
     text-align: right;
 
 .text-primary 
-    color: $color-primary;
+    color: clr(primary);
 
 .text-white 
-    color: $color-light;
+    color: clr(light);
 
 .text-muted 
-    color: $color-text-muted;
-
-.bg-dark 
-    background-color: $color-bg-dark;
-
-.bg-light 
-    background-color: $color-bg-gray;
+    color: clr(text-muted);
 
 .mt-0 
     margin-top: 0;
@@ -337,5 +331,7 @@ textarea.form-control
 
 .img_right
     direction: rtl;
+
+
 
     

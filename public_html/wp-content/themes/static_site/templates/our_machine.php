@@ -1,9 +1,12 @@
-<?php $title = esc_html(get_sub_field("title") ?? " Заголовок не добавлен.");
+<?php
+$var = codetime_get_variables(['title', 'backgroud_clr']); 
+$theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
+    
 ?>
-<section class="equipment section bg-dark" id="equipment">
-    <div class="container">
-        <?php if ($title): ?>
-            <h2 class="section-title text-white"> <?= $title; ?> </h2>
+<section class="equipment section <?= esc_attr($var['backgroud_clr']); ?>" id="equipment"> 
+    <div class="container" theme_dark="<?= esc_attr($theme);?>"> 
+        <?php if ($var['title']): ?>
+            <h2 class="section-title text-white"> <?= esc_html($var['title']); ?> </h2>
         <?php endif; ?>
         <div class="equipment__grid">
             <?php if (have_rows("win")): ?>
@@ -12,3 +15,4 @@
         </div>
     </div>
 </section>
+

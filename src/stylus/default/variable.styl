@@ -21,7 +21,8 @@ colors = {
     color-info: #17a2b8,
     color-border: #e0e0e0,
     color-border-light: #f0f0f0,
-    color-border-dark: #333333
+    color-border-dark: #333333,
+    color-myC:#1d2123
 };
 sizes_new = {
     font-size-base: 16px,
@@ -59,56 +60,22 @@ sizes_new = {
     border-radius-lg: 12px,
     border-radius-xl: 16px,
     btn-padding-y: 0.75rem,
-    btn-padding-x: 2rem
+    btn-padding-x: 2rem,
     menu-padding: 6px
 };
 
-// abaout repeat block
-:root {
-    --about_win: 258px;
-}
-
-+below(1200px) {
-    :root {
-        --about_win: 238px;
-    }
-}
-
-+below(900px) {
-    :root {
-        --about_win: 226px;
-    }
-}
-
-+below(800px) {
-    :root {
-        --about_win: 231px;
-    }
-}
-
-sizes(val) {
-    if (val) {
-        return var(unquote('--' + val));
-    }
-}
-
-// зазмеры для адаптация
-// шрифт определяет специальный код внизу
 fonts = {
     header: 'Oswald',
     prim: 'Montserrat' sans-serif,
     icon: 'fontello' sans-serif
 };
 
-// определяем переменный
 :root {
-    // определяем цвета
     for name, color in colors {
         --main_{name}: color;
         --main_hex_{name}: unquote(join(', ', red(color) green(color) blue(color)));
     }
 
-    // определяем шрифт
     for name, font in fonts {
         --font_{name}: font;
     }
@@ -116,15 +83,12 @@ fonts = {
     for name, size in sizes_new {
         --size_{name}: size;
     }
-
-    --speed: 5s;
-    --degree_sec: 135deg;
 }
 
+clr(val) 
+    return s('var(--main_color-%s)', val);
 
-clr(val){
-    return s('var(--main_color-%s)', val)
-}
-size(val){
-    return s('var(--size_%s)', val)
-}
+
+size(val)
+    return s('var(--size_%s)', val);
+

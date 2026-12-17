@@ -1,9 +1,41 @@
 @import "../../node_modules/nib"
 @import "../../node_modules/rupture/rupture"
 
-@import 'base'
 @import 'default/variable'
+@import 'base'
+
+
 
 @import "header";
 @import "main/*";
 @import "footer";
+
+
+get_class = '*, h2.section-title, .accordion button, h2.industries-title';
+other_class = 'h3.card-title, .card-text '
+
+.bg-dark 
+    background-color: clr(myC);
+
+    {get_class}
+        color clr(light)
+
+    .industry-card
+        background-color: clr(gray-light)
+
+    {other_class}
+        color clr(light)
+
+
+.bg-light 
+    background-color: clr(light);
+
+    {get_class}
+        color clr(dark)
+
+    .industry-card
+        background-color: clr(secondary)
+    
+    {other_class}
+        color clr(light);
+
