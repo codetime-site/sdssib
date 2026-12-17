@@ -1,20 +1,24 @@
 <?php $var = codetime_get_variables(['title', 'sub_title', 'img', 'way_img', 'backgroud_clr']);
-// $way = ( $var['way_img'] ?? '' ) === 'img_left'  ? 'ltr' :  'rtl';
-// $without_way = ($way === 'rtl') ? 'ltr' : '';
 $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
 $without_way = $var['way_img'] === "img_right" ? "img_left" : " ";
 ?>
 
-<section class="industries-section <?= $var['way_img']. " " . $var['backgroud_clr'];?>">
-    <div class="container" theme_dark="<?= esc_attr($theme);?>">
+<section class="industries-section <?= $var['way_img'] . " " . $var['backgroud_clr']; ?>">
+    <div class="container" theme_dark="<?= esc_attr($theme); ?>">
         <div class="industries-top">
             <div class="industries-header <?= esc_attr($without_way); ?>">
-                <?php if ($var['title']): ?>
-                    <h2 class="industries-title"><?= esc_html($var['title']); ?></h2>
-                <?php endif; ?>
-                <?php if ($var['sub_title']): ?>
-                    <p class="industries-subtitle"> <?= wp_kses_post($var['sub_title']); ?> </p>
-                <?php endif; ?>
+
+                <?php get_template_part('part/title', null, [
+                    'title' => $var['title'],
+                    'class' => 'industries-title'
+                ]); ?>
+
+                <?php get_template_part('part/sub_title', null, [
+                    'sub_title' => $var['sub_title'],
+                    'tag' => 'p',
+                    'class' => 'industries-subtitle'
+                ]); ?>
+
             </div>
             <?php if ($var['img']): ?>
                 <div class="industries-image">
@@ -24,17 +28,12 @@ $without_way = $var['way_img'] === "img_right" ? "img_left" : " ";
         </div>
 
         <?php if (have_rows('win_rep')): ?>
+
             <div class="industries-grid <?= esc_attr($without_way); ?>">
-                <?php while (have_rows('win_rep')):
-                    the_row();
-                    $vars = codetime_get_variables(['title', 'sub_title']); ?>
-                    <?php if ($vars['title'] || $vars['sub_title']): ?>
-                        <div class="industry-card">
-                            <h3 class="card-title"><?= esc_html($vars['title']); ?></h3>
-                            <p class="card-text"><?= wp_kses_post($vars['sub_title']) ?> </p>
-                        </div>
-                    <?php endif; ?>
-                <?php endwhile; ?>
+                <?php get_template_part('part/repeater', null, [
+                    'repeater' => 'win_rep',
+                    'part' => 'possible'
+                ]); ?>
             </div>
         <?php endif; ?>
     </div>

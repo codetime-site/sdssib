@@ -19,7 +19,7 @@ $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
 
                 <?php get_template_part('part/title', null, [
                     'title' => $var['sub_title'],
-                    'tag => h3',
+                    'tag' => 'h3',
                     'class' => ['about__sub', 'sub_title']
                 ]); ?>
 
@@ -27,7 +27,7 @@ $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
                 <?php get_template_part('part/sub_title', null, [
                     'sub_title' => $var['sub_subs'],
                     'tag' => 'p',
-                    'class' => ['about__description', 'about__description']
+                    'class' => 'about__description'
                 ]); ?>
 
                 <div class="about__features">

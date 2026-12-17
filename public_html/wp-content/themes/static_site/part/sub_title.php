@@ -14,7 +14,7 @@ $class = $args['class'] ?? 'about__description';  // Если не переда�
 // если класс будет массивом  
 if ( is_array( $class ) ) { $class = implode(' ', $class); }
 
-$allowed_tags = ['p', "span"];
+$allowed_tags = ['p', "span", 'button', 'strong'];
 
 if (!in_array($tag, $allowed_tags, true)) {
     $tag = 'p';
@@ -22,5 +22,5 @@ if (!in_array($tag, $allowed_tags, true)) {
 ?>
 
 <<?= $tag ?> class="<?= esc_attr($class) ?>">
-    <?= esc_html($sub_title); ?>
+    <?= wp_kses_post($sub_title); ?>
 </<?= $tag ?>>

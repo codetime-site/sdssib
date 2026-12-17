@@ -10,15 +10,19 @@ if (!$title) {
 
 $tag = $args['tag'] ?? 'h2';  // Если при вызове шаблона не указать конкретный HTML-тег, по умолчанию используется h2.
 $class = $args['class'] ?? 'section-title';  // Если не передать свой CSS-класс, по умолчанию подставится section-title.
+
 // если класс будет массивом  
-if (is_array($class)) { $class = implode(' ', $class); }
+if (is_array($class)) {
+    $class = implode(' ', $class);
+}
 
-$allowed_tags = ['h2', "h3", 'h4'];
+$allowed_tags = ['h1', 'h2', "h3", 'h4'];
 
-if (!in_array($tag, $allowed_tags, true)) { $tag = 'h2'; }
-?>
+if (!in_array($tag, $allowed_tags, true)) {
+    $tag = 'h2';
+} ?>
 
-<<?= $tag ?> class="<?= esc_attr($class)?>">
-    <?= esc_html($title);?>
+<<?= $tag ?> class="<?= esc_attr($class) ?>">
+    <?= wp_kses_post($title); ?>
 </<?= $tag ?>>
 

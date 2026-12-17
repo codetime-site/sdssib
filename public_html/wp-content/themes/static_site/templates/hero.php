@@ -10,24 +10,25 @@ $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
 
     <div class="container">
         <div class="hero__content">
-            
-            <?php if ($var['title']): ?>
-                <h1 class="hero__title"><?= wp_kses_post($var['title']); ?> </h1>
-            <?php endif; ?>
 
-            <?php if ($var['sub_title']): ?>
-                <p class="hero__subtitle"> <?= wp_kses_post($var['sub_title']); ?> </p>
-            <?php endif; ?>
+            <?php get_template_part('part/title', null, [
+                'title' => $var['title'],
+                'tag' => 'h1',
+                'class' => 'hero__title'
+            ]); ?>
+
+            <?php get_template_part('part/sub_title', null, [
+                'sub_title' => $var['sub_title'],
+                'tag' => 'p',
+                'class' => ['hero__subtitle']
+            ]); ?>
 
             <div class="hero__actions">
-                <?php if (have_rows('btns')): while (have_rows('btns')): the_row();
-                        $btn = codetime_get_variables(['btn', 'link', 'clrs']);
-                        $btn['clrs'] = $btn['clrs'] ? "outline" : "primary"; ?>
-
-                        <a href="<?= esc_url($btn['link']); ?>" class="btn btn-lg btn-<?= esc_attr($btn['clrs']); ?> ">
-                            <?= esc_html($btn['btn']); ?>
-                        </a>
-                    <?php endwhile; ?>
+                <?php if (have_rows('btns')): ?>
+                    <?php get_template_part("/part/repeater", null, [
+                        "repeater" => "btns",
+                        'part' => "hero"
+                    ]); ?>
                 <?php endif; ?>
             </div>
 
@@ -40,17 +41,5 @@ $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "";
                 <?php endif; ?>
             </div>
         </div>
-
-
-        <?/*?>
-      <div class="hero__scroll">
-          <a href="#about" class="hero__scroll-link">
-              <span>Прокрутите вниз</span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" />
-              </svg>
-          </a>
-      </div>
-      <?*/ ?>
     </div>
 </section>

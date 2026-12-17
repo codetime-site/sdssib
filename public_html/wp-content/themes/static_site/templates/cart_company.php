@@ -1,31 +1,40 @@
-<?php $var = codetime_get_variables(['title', 'sub_title', 'rec', 'rec_title', 'rec_sub_title', 'btn_title', 'btn_link','backgroud_clr']); 
+<?php $var = codetime_get_variables(['title', 'sub_title', 'rec', 'rec_title', 'rec_sub_title', 'btn_title', 'btn_link', 'backgroud_clr']);
 $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "bg";
 ?>
-<section class="company_card section <?= esc_attr($var['backgroud_clr']);?>">
-    <div class="container" theme_dark="<?= esc_attr($theme);?>">
+<section class="company_card section <?= esc_attr($var['backgroud_clr']); ?>">
+    <div class="container" theme_dark="<?= esc_attr($theme); ?>">
         <div class="company_card__header">
 
-            <?php if ($var["rec"]): ?>
-                <span class="company_card__badge"><?= esc_html($var['rec']); ?></span>
-            <?php endif; ?>
+            <?php get_template_part('part/sub_title', null, [
+                'sub_title' => $var['rec'],
+                'tag' => 'span',
+                'class' => 'company_card__badge'
+            ]); ?>
 
-            <?php if ($var["title"]): ?>
-                <h2 class="company_card__title"><?= esc_html($var['title']); ?></h2>
-            <?php endif; ?>
+            <?php get_template_part('part/title', null, [
+                'title' => $var['title'],
+                'class' => 'company_card__title'
+            ]); ?>
 
-            <?php if ($var["sub_title"]): ?>
-                <p class="company_card__subtitle"><?= esc_html($var['sub_title']); ?></p>
-            <?php endif; ?>
+            <?php get_template_part('part/sub_title', null, [
+                'sub_title' => $var['sub_title'],
+                'tag' => 'p',
+                'class' => 'company_card__subtitle'
+            ]); ?>
 
         </div>
+
 
         <div class="company_card__grid">
-            <?php get_template_part('part/repeater', null, 'info_company'); ?>
+            <?php get_template_part('part/repeater', null, [
+                'repeater' => 'info_company'
+            ]); ?>
         </div>
 
-
         <div class="company_card__activity">
-            <?php get_template_part('part/repeater', null, 'way_company'); ?>
+            <?php get_template_part('part/repeater', null, [
+                'repeater' => 'way_company'
+            ]); ?>
         </div>
 
         <div class="company_card__footer">
@@ -33,17 +42,17 @@ $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "bg";
             <?php if ($var["rec_title"] && $var["rec_sub_title"]): ?>
                 <div class="company_card__coop">
 
-                    <?php if ($var['rec_title']): ?>
-                        <strong class="company_card__coop_title">
-                            <?= esc_html($var['rec_title']) ?>
-                        </strong>
-                    <?php endif; ?>
+                    <?php get_template_part('part/sub_title', null, [
+                        'sub_title' => $var['rec_title'],
+                        'tag' => 'strong',
+                        'class' => 'company_card__coop_title'
+                    ]); ?>
 
-                    <?php if ($var['rec_sub_title']): ?>
-                        <span class="company_card__coop_desc">
-                            <?= esc_html($var['rec_sub_title']) ?>
-                        </span>
-                    <?php endif; ?>
+                    <?php get_template_part('part/sub_title', null, [
+                        'sub_title' => $var['rec_sub_title'],
+                        'tag' => 'span',
+                        'class' => 'company_card__coop_desc'
+                    ]); ?>
 
                 </div>
             <?php endif; ?>
@@ -57,25 +66,3 @@ $theme = ($var['backgroud_clr'] == 'bg-dark') ? "bg-light" : "bg";
         </div>
     </div>
 </section>
-
-
-
-
-
-<script>
-    const items = document.querySelectorAll(".accordion button");
-
-    function toggleAccordion() {
-        const itemToggle = this.getAttribute('aria-expanded');
-
-        for (i = 0; i < items.length; i++) {
-            items[i].setAttribute('aria-expanded', 'false');
-        }
-
-        if (itemToggle == 'false') {
-            this.setAttribute('aria-expanded', 'true');
-        }
-    }
-
-    items.forEach(item => item.addEventListener('click', toggleAccordion));
-</script>

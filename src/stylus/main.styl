@@ -12,7 +12,7 @@
 
 
 get_class = '*, h2.section-title, .accordion button, h2.industries-title';
-other_class = 'h3.card-title, .card-text '
+all_light = 'h3.card-title, .card-text, .company_card__btn_theme_primary'
 
 .bg-dark 
     background-color: clr(myC);
@@ -21,9 +21,9 @@ other_class = 'h3.card-title, .card-text '
         color clr(light)
 
     .industry-card
-        background-color: clr(gray-light)
+        background-color: clr(secondary)
 
-    {other_class}
+    {all_light}
         color clr(light)
 
 
@@ -36,6 +36,6 @@ other_class = 'h3.card-title, .card-text '
     .industry-card
         background-color: clr(secondary)
     
-    {other_class}
+    {all_light}
         color clr(light);
 

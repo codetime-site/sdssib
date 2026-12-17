@@ -870,6 +870,12 @@ textarea.form-control {
 .img_right {
   direction: rtl;
 }
+.section__description {
+  font-size: var(--size_font-size-base);
+  color: var(--main_color-text-light);
+  line-height: 1.8;
+  margin-bottom: var(--size_spacing-md);
+}
 .header {
   position: fixed;
   top: 0;
@@ -1406,7 +1412,7 @@ section.window_win {
   background: var(--main_color-bg-gray);
   border-radius: var(--size_border-radius);
   border-left: 3px solid var(--main_color-primary);
-  transition: all 0.3s ease 0.3s ease;
+  transition: all 0.3s ease;
 }
 .about__feature:hover {
   -webkit-transform: translateX(5px);
@@ -2364,6 +2370,10 @@ section.window_win {
 .accordion__question {
   margin-left: 19px;
   color: var(--main_color-light);
+  transition: all 0.3s ease;
+}
+.accordion__question:hover {
+  font-size: 1.25rem;
 }
 h3.partners_slide__overlay_title {
   font-size: 1.5em;
@@ -2992,7 +3002,7 @@ p.partners_slide__text {
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(220,0,0,0.2);
   border-radius: 12px;
-  transition: all 0.3s ease 0.3s ease;
+  transition: all 0.3s ease;
 }
 .hero__feature:hover {
   background: rgba(255,255,255,0.08);
@@ -3323,7 +3333,8 @@ label.form-checkbox {
 }
 .maps__header i {
   color: var(--main_color-primary);
-  font-size: var(--size_font-size-h4);
+  font-size: var(--size_font-size-h3);
+  margin-right: var(--size_spacing-xs);
 }
 .maps__header h3 {
   font-size: 22px;
@@ -3592,6 +3603,7 @@ ul.industries__list {
   -ms-flex: 1;
   flex: 1;
   max-width: 540px;
+  transition: all 0.5s ease;
 }
 .industries-image img {
   width: 100%;
@@ -3600,6 +3612,9 @@ ul.industries__list {
   border-radius: 16px;
   display: block;
   box-shadow: 0;
+}
+.industries-image:hover {
+  max-width: 530px;
 }
 .industries-grid {
   display: grid;
@@ -3610,7 +3625,7 @@ ul.industries__list {
   background-color: #161d24;
   border-radius: 16px;
   padding: 36px 32px;
-  transition: transform 0.25s ease box-shadow 0.25s ease ease;
+  transition: all 0.3s ease;
 }
 .industry-card:hover {
   -webkit-transform: translateY(-4px);
@@ -3898,10 +3913,11 @@ ul {
   color: var(--main_color-light);
 }
 .bg-dark .industry-card {
-  background-color: var(--main_color-gray-light);
+  background-color: var(--main_color-secondary);
 }
 .bg-dark h3.card-title,
-.bg-dark .card-text {
+.bg-dark .card-text,
+.bg-dark .company_card__btn_theme_primary {
   color: var(--main_color-light);
 }
 .bg-light {
@@ -3917,6 +3933,7 @@ ul {
   background-color: var(--main_color-secondary);
 }
 .bg-light h3.card-title,
-.bg-light .card-text {
+.bg-light .card-text,
+.bg-light .company_card__btn_theme_primary {
   color: var(--main_color-light);
 }

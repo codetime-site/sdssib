@@ -51,6 +51,7 @@ ul.industries__list
 .industries-image 
     flex: 1;
     max-width: 540px;
+    transition: all .5s ease
 
     img 
         width: 100%;
@@ -59,7 +60,10 @@ ul.industries__list
         border-radius: 16px;
         display: block;
         box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-    
+
+.industries-image:hover 
+    max-width: 530px;
+
 .industries-grid 
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -69,7 +73,7 @@ ul.industries__list
     background-color: #161d24;
     border-radius: 16px;
     padding: 36px 32px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: all 0.3s ease
 
     &:hover 
         transform: translateY(-4px);
