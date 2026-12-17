@@ -1,4 +1,14 @@
-<?php while (have_rows($args)): the_row();
+<?php
+
+$repeater = $args['repeater'] ?? '';
+$part = $args['part'] ?? ' ';
+
+if (!$repeater) {
+    return;
+}
+
+
+while (have_rows($repeater)): the_row();
     $win_title = esc_html(get_sub_field("title") ?? "Заголовок не добавлен.");
     $win_sub_title = wp_kses_post(get_sub_field("sub_title") ?? "Под заголовок не добавлен.");
     $rep_icon = get_sub_field("icon");
@@ -8,7 +18,7 @@
     $icons_title = get_sub_field("title_materials");
     ?>
 
-    <?php if ($args === "win_btns"): ?>
+    <?php if ($repeater === "win_btns"): ?>
 
         <div class="equipment__material">
             <?php if ($icons): ?>
@@ -19,7 +29,7 @@
             <?php endif; ?>
         </div>
 
-    <?php elseif ($args === 'win'): ?>
+    <?php elseif ($repeater === 'win'): ?>
         <div class="equipment__card">
 
             <?php if ($win_img): ?>
@@ -38,11 +48,33 @@
                     <h3 class="equipment__card-title"> <?= $win_title; ?></h3>
                 <?php endif; ?>
                 <p class="equipment__card__sub_title"><?= $win_sub_title; ?></p>
-                
+
             </div>
         </div>
 
-    <?php elseif ($args === 'Features'): ?>
+    <?php elseif ($repeater === 'Features' && $part === 'about_Features'): ?>
+        <div class="about__feature">
+
+            <?php if ($rep_icon): ?>
+                <div class="about__feature-icon">
+                    <?= esc_html($rep_icon); ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="about__feature-content">
+
+                <?php if ( $win_title): ?>
+                    <h4 class="about__feature-title"> <?= $win_title; ?> </h4>
+                <?php endif; ?>
+
+                <?php if ($win_sub_title): ?>
+                    <p class="about__feature-desc"> <?= nl2br($win_sub_title); ?> </p>
+                <?php endif; ?>
+
+            </div>
+        </div>
+
+    <?php elseif ($repeater === 'Features' && $part === 'hero_Features'): ?>
         <div class="hero__feature">
             <div class="hero__feature-text">
 
@@ -57,7 +89,7 @@
             </div>
         </div>
 
-    <?php elseif ($args === 'info_company'): ?>
+    <?php elseif ($repeater === 'info_company'): ?>
         <div class="company_card__item">
             <?php if ($win_title): ?>
                 <span class="company_card__label"><?= esc_html($win_title) ?></span>
@@ -67,7 +99,7 @@
             <?php endif; ?>
         </div>
 
-    <?php elseif ($args === 'way_company'): ?>
+    <?php elseif ($repeater === 'way_company'): ?>
 
         <?php if ($win_title): ?>
             <span class="company_card__label"> <?= esc_html($win_title) ?> </span>

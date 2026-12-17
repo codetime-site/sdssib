@@ -8,18 +8,19 @@ if (!$sub_title) {
     return;
 }
 
-$tag = $args['tag'] ?? 'h2';  // Если при вызове шаблона не указать конкретный HTML-тег, по умолчанию используется h2.
-$class = $args['class'] ?? 'section-title';  // Если не передать свой CSS-класс, по умолчанию подставится section-title.
+$tag = $args['tag'] ?? 'p';  // Если при вызове шаблона не указать конкретный HTML-тег, по умолчанию используется h2.
+$class = $args['class'] ?? 'about__description';  // Если не передать свой CSS-класс, по умолчанию подставится section-title.
 
-if (is_array($class)) { $class = implode('', $class); }
+// если класс будет массивом  
+if ( is_array( $class ) ) { $class = implode(' ', $class); }
 
-$allowed_tag = ['h2', "h3", 'h4'];
+$allowed_tags = ['p', "span"];
 
 if (!in_array($tag, $allowed_tags, true)) {
-    $tag = 'h2';
+    $tag = 'p';
 }
 ?>
 
 <<?= $tag ?> class="<?= esc_attr($class) ?>">
-    <?= esc_html('title'); ?>
+    <?= esc_html($sub_title); ?>
 </<?= $tag ?>>
