@@ -1,4 +1,5 @@
-<?php while (have_rows("flex_page")): the_row(); ?>
+<?php while (have_rows("flex_page")):
+    the_row(); ?>
 
     <?php if (get_row_layout() == "hero"): ?>
         <?php get_template_part("templates/hero"); ?>
@@ -33,6 +34,9 @@
 
     <?php elseif (get_row_layout() === "materials"): ?>
         <?php get_template_part("templates/materials"); ?>
+
+    <?php elseif (get_row_layout() === "editor"): ?>
+        <?php get_template_part("templates/editor"); ?>
 
     <?php elseif (get_row_layout() === "our_products"): ?>
         <?php get_template_part("templates/our_products"); ?>

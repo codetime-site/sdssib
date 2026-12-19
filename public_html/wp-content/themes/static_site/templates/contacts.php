@@ -1,3 +1,6 @@
+<?php 
+
+?>
 <section class="contacts section" id="contacts">
     <div class="container">
         <h2 class="section-title">Контакты</h2>
@@ -11,6 +14,7 @@
                 </p>
                 
                 <div class="contacts__items">
+
                     <div class="contacts__item">
                         <div class="contacts__item-icon">
                             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -61,6 +65,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
             
             <div class="contacts__form-wrapper">
@@ -96,7 +101,7 @@
                     <div class="form-group">
                         <label class="form-checkbox">
                             <input type="checkbox" name="agree" required>
-                            <span>Я согласен с <a href="#" target="_blank">политикой конфиденциальности</a></span>
+                            <span>Я согласен с <a href="https://sdssib.ru/politika-konfidenczialnosti/" target="_blank">политикой конфиденциальности</a></span>
                         </label>
                     </div>
                     
@@ -105,6 +110,7 @@
                     <div class="contacts__form-message" id="formMessage"></div>
                 </form>
             </div>
+
         </div>
     </div>
 </section>
