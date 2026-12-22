@@ -21,10 +21,10 @@
                                 <path d="M8 12L16 18L24 12M6 10H26C27.1046 10 28 10.8954 28 12V22C28 23.1046 27.1046 24 26 24H6C4.89543 24 4 23.1046 4 22V12C4 10.8954 4.89543 10 6 10Z" stroke="currentColor" stroke-width="2"/>
                             </svg>
                         </div>
-                        <div class="contacts__item-content">
+                        <address class="contacts__item-content">
                             <h4 class="contacts__item-title">Email</h4>
                             <a href="mailto:info@cnc-nsk.ru" class="contacts__item-link">info@cnc-nsk.ru</a>
-                        </div>
+                        </address>
                     </div>
                     
                     <div class="contacts__item">
@@ -33,10 +33,10 @@
                                 <path d="M8 4H12L14 10L11 12C12.5 15 15 17.5 18 19L20 16L26 18V22C26 23.1046 25.1046 24 24 24C14.6112 24 7 16.3888 7 7C7 5.89543 7.89543 5 9 5H8Z" stroke="currentColor" stroke-width="2"/>
                             </svg>
                         </div>
-                        <div class="contacts__item-content">
+                        <address class="contacts__item-content">
                             <h4 class="contacts__item-title">Телефон</h4>
                             <a href="tel:+73833334455" class="contacts__item-link">+7 (383) 333-44-55</a>
-                        </div>
+                        </address>
                     </div>
                     
                     <div class="contacts__item">
@@ -59,10 +59,10 @@
                                 <circle cx="16" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
                             </svg>
                         </div>
-                        <div class="contacts__item-content">
+                        <address class="contacts__item-content">
                             <h4 class="contacts__item-title">Адрес</h4>
                             <p class="contacts__item-text">г. Новосибирск,<br>ул. Промышленная, 15</p>
-                        </div>
+                        </address>
                     </div>
                 </div>
 
