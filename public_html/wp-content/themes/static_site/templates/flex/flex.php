@@ -43,6 +43,9 @@
 
     <?php elseif (get_row_layout() === "form_rec"): ?>
         <?php get_template_part("templates/form_rec"); ?>
+        
+    <?php elseif (get_row_layout() === "service"): ?>
+        <?php get_template_part("templates/service"); ?>
 
     <?php elseif (get_row_layout() === "post_in_pages"): ?>
         <?php $acf_post_in_pages = get_sub_field('post_in_pages'); ?>
@@ -55,6 +58,7 @@
             <?php endforeach; ?>
             <?php wp_reset_postdata(); ?>
         <?php endif; ?>
+
 
     <?php endif; ?>
 <?php endwhile; ?>

@@ -30,6 +30,7 @@ function codetime_init_func()
 {
     locate_template(array('inc/register_cutom_post.php'), true, true); //register post type custom for past in page
     locate_template(array('inc/menu_register.php'), true, true); //register munu self
+    locate_template(array('inc/add_custom_post.php'), true, true); //register custom post
 
 }
 
@@ -43,6 +44,9 @@ function codetime_scripts()
 }
 
 add_action('wp_enqueue_scripts', 'codetime_scripts');
+
+
+
 
 
 

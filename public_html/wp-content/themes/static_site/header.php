@@ -29,25 +29,31 @@
 <body>
     <header class="header" id="header">
         <div class="container">
-            <div class="header__inner">
-                <?php get_template_part('part/brand', null, "header__logo"); ?>
+            <div class="header__top">
+                <div class="header__inner">
 
-                <?php get_template_part('part/menu', null, 'header_menu'); ?>
-                
-                <div class="header__actions">
-                    <?php $opts = get_options_once();
-                    $opt = $opts['contacts'];
-                    ?>
-                    <a href="tel:<?= formatPhone($opt['phone_info']); ?>"
-                        class="header__phone"><?= formatPhone($opt['phone_info']); ?></a>
-                    <button class="btn btn-primary btn-sm" data-modal="callback">Заказать звонок</button>
+                    <?php get_template_part('part/brand', null, "header__logo"); //header logo ?>
+
+                    <?php get_template_part('part/menu', null, 'header_menu');  // header menu ?>
+
+                    <div class="header__actions">
+                        <?php $opts = get_options_once();
+                        $opt = $opts['contacts'];
+                        ?>
+                        <a href="tel:<?= formatPhone($opt['phone_info']); ?>" class="header__phone">
+                            <?= formatPhone($opt['phone_info']); ?>
+                        </a>
+                        <button class="btn btn-primary btn-sm" data-modal="callback">Заказать звонок</button>
+                    </div>
+
+                    <button class="header__burger" aria-label="Открыть меню" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
-
-                <button class="header__burger" aria-label="Открыть меню" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
+            <div class="header__btm"></div>
+
         </div>
     </header>

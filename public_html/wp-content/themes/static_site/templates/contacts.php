@@ -1,6 +1,3 @@
-<?php 
-
-?>
 <section class="contacts section" id="contacts">
     <div class="container">
         <h2 class="section-title">Контакты</h2>
@@ -23,7 +20,7 @@
                         </div>
                         <address class="contacts__item-content">
                             <h4 class="contacts__item-title">Email</h4>
-                            <a href="mailto:info@cnc-nsk.ru" class="contacts__item-link">info@cnc-nsk.ru</a>
+                            <a href="mailto:info@cnc-nsk.ru" class="contacts__item-link">sdssib@gmail.ru</a>
                         </address>
                     </div>
                     
@@ -35,7 +32,7 @@
                         </div>
                         <address class="contacts__item-content">
                             <h4 class="contacts__item-title">Телефон</h4>
-                            <a href="tel:+73833334455" class="contacts__item-link">+7 (383) 333-44-55</a>
+                            <a href="tel:+73833334455" class="contacts__item-link">+7 (383) 363-02-01</a>
                         </address>
                     </div>
                     
@@ -73,23 +70,23 @@
                     <h3 class="contacts__form-title">Получить расчет</h3>
                     
                     <div class="form-group">
-                        <label for="name" class="form-label">Ваше имя *</label>
-                        <input type="text" id="name" name="name" class="form-control" required>
+                        <!-- <label for="name" class="form-label">Ваше имя *</label> -->
+                        <input type="text" id="name" name="name" class="form-control" required placeholder="Имя">
                     </div>
                     
                     <div class="form-group">
-                        <label for="phone" class="form-label">Телефон *</label>
-                        <input type="tel" id="phone" name="phone" class="form-control" required>
+                        <!-- <label for="phone" class="form-label">Телефон *</label> -->
+                        <input type="tel" id="phone" name="phone" class="form-control" required placeholder="Телефон">
                     </div>
                     
                     <div class="form-group">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" class="form-control">
+                        <!-- <label for="email" class="form-label">Email</label> -->
+                        <input type="email" id="email" name="email" class="form-control" placeholder="E-mail">
                     </div>
                     
                     <div class="form-group">
-                        <label for="message" class="form-label">Описание задачи *</label>
-                        <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                        <!-- <label for="message" class="form-label">Описание задачи *</label> -->
+                        <textarea id="message" name="message" class="form-control" rows="5" required placeholder=""></textarea>
                     </div>
                     
                     <div class="form-group">
